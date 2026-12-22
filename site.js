@@ -1,8 +1,4 @@
 {
-/* Set to true once every ◆ figure is confirmed: hides the draft banner and marks. */
-const FINAL = false;
-if (FINAL) document.body.classList.add('final');
-
 /* ---------- Map data (viewBox 1000 x 600, north up, roughly geographic) ---------- */
 const LINES = {
   far:  {pts: [[40,170],[140,170]]},
@@ -85,8 +81,8 @@ const R = [
    pts:['Wrote field plans for local races in three towns with more than a dozen candidates, and tracked each candidate against their goals.','Built neighborhood-targeted mail, phone and canvass lists to stretch small campaign budgets.']},
   {id:'r-edison', st:'edi', line:'camp', yr:'June 2025', place:'Edison Township, Democratic primary', badge:['Won','w'],
    h:'Joshi for Mayor', who:'Campaign Manager',
-   res:{t:'Mayoral primary, three candidates', rows:[['Joshi',67.7,1],['Patel',17.4],['Brescher',14.7]]},
-   src:'Source: Patch, unofficial results from all 78 districts (8,717 votes for Joshi). nj.com\'s later count has the same 67.7% share.', chk:true,
+   res:{t:'Mayoral primary, three candidates (unofficial results)', rows:[['Joshi',67.7,1],['Patel',17.4],['Brescher',14.7]]},
+   src:'Source: Patch, unofficial results from all 78 districts (8,717 votes for Joshi). nj.com\'s later count has the same 67.7% share.',
    pts:['Edison is New Jersey\'s fifth-largest town and is known for its factions. One preview called its 2025 sign war the most aggressive in the state.','Balanced the interests of competing factions and kept a broad coalition focused on one goal, ending in a win by about 50 points.']},
   {id:'r-asm', st:'asm', line:'camp', yr:'Fall 2025', place:'NJ Democratic Assembly Campaign Committee', badge:['Won','w'],
    h:'Assembly general election, LD 11, 16 and 38', who:'Coordinated Campaigns Director',
@@ -96,8 +92,7 @@ const R = [
   {id:'r-mcdo', st:'mid', line:'camp', yr:'Jan 2026 to now', place:'New Brunswick, NJ', badge:['Executive Director','n'],
    h:'Middlesex County Democratic Organization', who:'Executive Director',
    res:{t:'U.S. Senate in Middlesex, 2026', rows:[['Booker (D)',66.2,1],['Murphy (R)',30.1]]},
-   dots:[13,0], dotsT:'Contested partisan town races, 2026: 13 of 13 won by Democrats',
-   src:'Source: Middlesex County Clerk, official results updated November 19, 2026.', chk:true,
+   src:'Source: Middlesex County Clerk, official results updated November 19, 2026.',
    pts:['Lead 5 full-time staff, 10 to 15 interns and a network of hundreds of volunteers, candidates, county committee members and elected officials.','Oversee an operating budget of more than $1.5 million a year.','Built research projects and web tools that local campaigns across the county use every day.','2026: Booker carried 23 of 25 towns. In South Amboy, Mayor Conrad trailed by 132 votes on Election Day and won by 189 because of mail ballots.']},
   {id:'r-edges', st:'pa', line:'camp', yr:'2026', place:'Perth Amboy and Piscataway primaries', badge:['Lost','l'],
    h:'Edges: the races that got away', who:'Two primary losses this year',
@@ -118,7 +113,7 @@ document.getElementById('races').innerHTML = R.map(r => `
     ${r.res ? bars(r.res) : ''}${r.res2 ? bars(r.res2) : ''}${r.dots ? dots(r.dots, r.dotsT) : ''}
     ${r.pts ? `<ul>${r.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     ${r.lesson ? `<div class="lesson"><b>What they taught me</b><ul>${r.lesson.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
-    ${r.src ? `<p class="src">${esc(r.src)}${r.chk ? ' <span class="chk">◆</span>' : ''}</p>` : ''}
+    ${r.src ? `<p class="src">${esc(r.src)}</p>` : ''}
   </li>`).join('');
 
 /* ---------- Projects ---------- */
