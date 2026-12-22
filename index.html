@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Sobolov</title>
+<meta name="claude:search" content="A personal website and résumé for a Democratic campaign manager, county party executive director and amateur urban planner. Visitors explore a transit-style map where campaigns and planning are colored lines and each race or project is a station. It reads like a subway map crossed with an election results page, ending at a guide to attending a local zoning board meeting.">
+<meta name="description" content="Sam Sobolov, Executive Director of the Middlesex County Democratic Organization. Campaigns and planning in New Jersey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<p class="draft" id="draft">Draft for review. Figures marked <span class="chk">◆</span> are still being confirmed against official results.</p>
+
+<header class="top">
+  <a class="brand" href="#start">Sam Sobolov</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#record">Record</a>
+    <a href="#projects">Projects</a>
+    <a href="#method">How I work</a>
+    <a href="#notes">Field notes</a>
+    <a href="#about">Off the clock</a>
+    <a href="#resume">Résumé</a>
+  </nav>
+  <a class="go" href="#zoning">Last stop</a>
+</header>
+
+<main>
+
+<section class="hero band" id="start">
+  <div class="legend">
+    <h1>Sam Sobolov</h1>
+    <p class="role">Executive Director, Middlesex County Democratic Organization</p>
+    <p class="lede">I run campaigns, run a county party, and build maps of the places people live. These lines are how one led to the next.</p>
+    <ul class="lines" aria-label="Map lines">
+      <li><button data-line="camp"><i class="sw camp"></i>Campaigns<span>2020 to now</span></button></li>
+      <li><button data-line="plan"><i class="sw plan"></i>Planning<span>Rent, land and transit</span></button></li>
+    </ul>
+    <p class="hint">Select a station to jump to its story.</p>
+  </div>
+  <figure class="mapwrap">
+    <svg id="map" role="img" aria-label="Transit-style map of Sam Sobolov's career across New Jersey and New York"></svg>
+  </figure>
+</section>
+
+<section class="figs band" aria-label="Key figures">
+  <div><b>+50</b><span>points: Edison mayoral primary, 2025, as campaign manager <span class="chk">◆</span></span></div>
+  <div><b>13 of 13</b><span>contested partisan town races won by Middlesex Democrats, 2026 <span class="chk">◆</span></span></div>
+  <div><b>$1.5M+</b><span>annual operating budget I oversee at the MCDO</span></div>
+  <div><b>38</b><span>towns where I ran ballot petitioning for Rep. Pallone</span></div>
+</section>
+
+<section class="origin band" id="origin">
+  <div class="wrap two">
+    <div>
+      <h2>Where the lines start: Hoboken</h2>
+      <p>My mom served on the Hoboken school board, and she taught me that local politics is where policy turns into opportunity. As a public school student, I watched her decisions open doors for my friends that might otherwise have stayed shut. She and her allies took on the Hoboken machine and won, and I'm glad they did.</p>
+      <p>She was also an urban planner. She put Jane Jacobs, Spiro Kostof, Gordon Cullen and Kevin Lynch in front of me, and growing up in a city with transit good enough that I didn't get a driver's license until 23 did the rest. I believe there is a right way to design the places people live, and I've spent my career moving between the people who win elections and the plans those elections make possible.</p>
+      <p class="small">Lynch's five elements of a city (paths, nodes, districts, landmarks and edges) are how this site is laid out.</p>
+    </div>
+    <aside class="shelf" aria-label="Get to know your town">
+      <h3>Get to know your town</h3>
+      <ol>
+        <li><b>Sit in a public place and people watch</b><span>Bring a notebook. Write a poem, or journal what you observe.</span></li>
+        <li><b>Take a different route through town</b><span>Go on foot and test how walkable it really is.</span></li>
+        <li><b>Visit as many small businesses as you can</b><span>Think about what you can get to, and how you can get to it.</span></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="record band" id="record">
+  <div class="wrap">
+    <h2>The record: every station, wins and losses</h2>
+    <p class="sub">Nodes on the map, in the order I reached them. Losses are drawn as open circles. I learned from them, so they stay on the map.</p>
+  </div>
+  <div class="wrap rec">
+    <div class="sticky"><svg id="map2" aria-hidden="true"></svg><p class="now" id="now"></p></div>
+    <ol class="races" id="races"></ol>
+  </div>
+</section>
+
+<section class="projects band" id="projects">
+  <div class="wrap">
+    <h2>Landmarks: built to settle an argument</h2>
+    <p class="sub">Two colleagues disagreed about what was really driving rents up in Middlesex. I went looking for evidence, and these maps are what I found.</p>
+    <div class="cards" id="cards"></div>
+    <p class="small">I also build internal web tools that local campaigns across the county use day to day, for petitions, endorsements and turf. They hold private data, so they aren't shown here.</p>
+  </div>
+</section>
+
+<section class="method band" id="method">
+  <div class="wrap">
+    <h2>How I work: from an argument to a plan</h2>
+    <ol class="steps" id="steps"></ol>
+    <blockquote>Philosophy shows up all over my work: the logic in how you define a universe and build a list, the ethical questions you face along the way, and the plain epistemological question of how people come to know what they think they know.</blockquote>
+    <div class="kit"><h3>Tools I use every day</h3><p id="kit"></p></div>
+  </div>
+</section>
+
+<section class="notes band" id="notes">
+  <div class="wrap">
+    <h2>Field notes: under construction</h2>
+    <p class="sub">Short essays on planning, government and campaigns. These stations open soon.</p>
+    <ul class="soon" id="soon"></ul>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>Off the clock</h2>
+      <p>I studied philosophy and political science at Rutgers, with a minor in economics, and I graduated with departmental honors in philosophy. When I'm not working, I'm hiking, reading or at a trivia night. I still prefer a train to a car.</p>
+    </div>
+    <ul class="likes"><li>Hiking</li><li>Reading</li><li>Trivia</li><li>Riding transit</li></ul>
+  </div>
+</section>
+
+<section class="resume band" id="resume">
+  <div class="wrap">
+    <div class="rhead"><h2>Résumé</h2><button id="print" type="button">Print or save as PDF</button></div>
+    <div class="paper" id="paper"></div>
+  </div>
+</section>
+
+<section class="zoning band" id="zoning">
+  <div class="wrap">
+    <p class="term">Last stop</p>
+    <h2>Go to your local zoning board meeting</h2>
+    <p class="sub">The decisions that shape your street get easier and fairer when more neighbors show up. You don't need to speak. Just go once and see how it works.</p>
+    <ol class="guide" id="guide"></ol>
+    <p class="contact">Want to talk campaigns, government or planning? <a href="https://www.linkedin.com/in/samuel-sobolov">Find me on LinkedIn</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot"><p>© 2026 Sam Sobolov · Not paid for by any campaign.</p></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
