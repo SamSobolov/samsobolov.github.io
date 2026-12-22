@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Middlesex Rental Demand</title>
+  <meta name="description" content="Rental demand pressure across Middlesex County, NJ municipalities and transit station areas.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Middlesex Rental Demand</strong>
+      <span class="sub">Demand pressure by town and near transit</span>
+    </div>
+    <nav class="nav">
+      <a href="../#projects">Sam Sobolov</a>
+      <a href="index.html" aria-current="page">Map</a>
+      <a href="methodology.html">Methodology</a>
+      <button id="csvBtn" class="linkbtn" type="button">Download CSV</button>
+    </nav>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Map controls">
+    <label class="ctl">
+      <span class="ctl-label" id="labelA">Overlay</span>
+      <select id="layerA" aria-labelledby="labelA"></select>
+    </label>
+    <label class="ctl" id="ctlB" hidden>
+      <span class="ctl-label" id="labelB">Compare with</span>
+      <select id="layerB" aria-labelledby="labelB"></select>
+    </label>
+    <div class="ctl">
+      <span class="ctl-label">Geography</span>
+      <div class="seg" role="radiogroup" aria-label="Geography">
+        <button type="button" role="radio" data-geo="town" aria-checked="true">Towns</button>
+        <button type="button" role="radio" data-geo="tract" aria-checked="false">Census tracts</button>
+      </div>
+    </div>
+    <div class="ctl ctl-year" id="yearCtl">
+      <span class="ctl-label">ACS period <output id="yearOut"></output></span>
+      <input type="range" id="year" min="0" max="0" step="1" aria-label="ACS 5-year period">
+    </div>
+    <div class="ctl toggles">
+      <label class="check"><input type="checkbox" id="showStations" checked> Station areas</label>
+      <label class="check" hidden><input type="checkbox" id="showListings"> Listings</label>
+      <button type="button" id="compareBtn" class="btn" aria-pressed="false">Compare</button>
+      <button type="button" id="guideBtn" class="btn" aria-pressed="false" aria-controls="guide">Guide</button>
+    </div>
+  </div>
+
+  <main class="layout" id="layout">
+    <aside class="guide" id="guide" aria-label="Guide to this overlay" hidden></aside>
+    <section class="maps" id="maps">
+      <div class="mapwrap" id="wrapA">
+        <div class="map" id="mapA"></div>
+        <div class="legend" id="legendA"></div>
+      </div>
+      <div class="mapwrap" id="wrapB" hidden>
+        <div class="map" id="mapB"></div>
+        <div class="legend" id="legendB"></div>
+      </div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -128,10 +128,10 @@ const thumb = kind => kind === 'rent'
 const P = [
   {id:'p-rent', k:'rent', h:'Middlesex Rental Demand', q:'What is really pushing rents up in Middlesex?',
    d:'The first map. It shows the pressures behind rent prices together: vacancy, spikes near train stations, and where rent burden is concentrated. It also shows how they connect.',
-   lyr:['Average vacancy rates','Rent spikes near transit','Rent-burdened communities','Demand pressure'], url:'https://claude.ai/artifact/Xw7PKXDGh55AUjkK4SjfqV'},
+   lyr:['Average vacancy rates','Rent spikes near transit','Rent-burdened communities','Demand pressure'], url:'rental-demand/'},
   {id:'p-atlas', k:'atlas', h:'Middlesex County Atlas', q:'What could this place become?',
    d:'One question led to the next, and the rent map grew into a general planning tool for judging any site in the county.',
-   lyr:['Transit access','Infrastructure','Power sources','Parks','Vacant land','Farms'], url:'https://claude.ai/artifact/EeJG9nFLAepzyBNzh77GkY'}
+   lyr:['Transit access','Infrastructure','Power sources','Parks','Vacant land','Farms'], url:'atlas/'}
 ];
 document.getElementById('cards').innerHTML = P.map(p => `
   <article class="card" id="${p.id}">${thumb(p.k)}<div>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Town Fact Sheet</title>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    body { display: block; height: auto; background: var(--page); }
+    .sheet { max-width: 8.5in; margin: 24px auto; background: var(--surface); padding: 36px 40px; border: 1px solid var(--border); border-radius: 12px; }
+    .sheet header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; border-bottom: 2px solid var(--text); padding-bottom: 12px; }
+    .sheet h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .sheet .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+    .sheet h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 22px 0 8px; }
+    .lede { font-size: 15px; margin: 14px 0 0; max-width: 60ch; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .tile { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+    .tile .k { font-size: 11px; color: var(--text-2); }
+    .tile .n { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; }
+    .tile .c { font-size: 11px; color: var(--muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .mapsvg { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+    .mapsvg .town { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+    .mapsvg .other { fill: none; stroke: var(--axis); stroke-width: .8; }
+    .mapsvg .area { fill: color-mix(in srgb, var(--station) 14%, transparent); stroke: var(--station); stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .mapsvg .stn { fill: var(--station); stroke: var(--surface); stroke-width: 2; }
+    .mapsvg text { font-size: 10px; fill: var(--station); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+    .small { font-size: 11px; color: var(--text-2); }
+    .toolbar-print { max-width: 8.5in; margin: 16px auto 0; display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px; }
+    footer.src { margin-top: 22px; border-top: 1px solid var(--grid); padding-top: 10px; font-size: 10.5px; color: var(--text-2); }
+    @media (max-width: 700px) { .sheet { margin: 0; border-radius: 0; padding: 20px 16px; } .tiles { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; }
+      .toolbar-print { display: none; }
+      .sheet { margin: 0; border: 0; padding: 0; max-width: none; }
+      @page { size: letter; margin: 0.5in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-print">
+    <a class="btn" href="index.html">Back to map</a>
+    <button class="btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <article class="sheet" id="sheet"><p>Loading…</p></article>
+  <script type="module">
+    import { loadAll, acsPeriod } from "./js/data.js";
+    import { fmt } from "./js/layers.js";
+    import { lineChart } from "./js/chart.js";
+
+    const D = await loadAll();
+    const T = D.towns;
+    const geoid = new URLSearchParams(location.hash.slice(1)).get("town") || Object.keys(T.towns)[0];
+    const t = T.towns[geoid];
+    const split = T.transit_split[geoid];
+    const all = Object.values(T.towns);
+    const rank = (k) => 1 + all.filter((o) => (o[k] ?? -Infinity) > (t[k] ?? -Infinity)).length;
+    const short = (n) => n.replace(/ (township|borough|city)$/, "");
+    document.title = `${short(t.name)} Fact Sheet`;
+
+    // Sentence summary built from the numbers, so it never contradicts the tiles.
+    const tight = t.vacancy_gap > 0;
+    const lede = `${short(t.name)} ranks <b>${rank("demand_index")} of 25</b> Middlesex County municipalities on rental demand pressure.
+      Its rental vacancy rate is <b>${fmt(t.rental_vacancy, "pct1")}</b>, ${tight ? "below" : "above"} the 5% level at which rents typically hold steady,
+      and <b>${fmt(t.rent_burden, "pct1")}</b> of renter households spend 30% or more of income on rent.
+      ${split ? `Near its rail station${D.areas.features.filter((f) => f.properties.town === t.name).length > 1 ? "s" : ""}, ${fmt(split.near.transit_share, "pct1")} of workers commute by transit versus ${fmt(split.rest.transit_share, "pct1")} in the rest of town.` : ""}`;
+
+    const tiles = [
+      ["Demand Pressure Index", fmt(t.demand_index, "idx"), `50 = county-typical · rank ${rank("demand_index")}/25`],
+      ["Rental vacancy", fmt(t.rental_vacancy, "pct1"), `Balanced ≈ 5% · ${t.vacancy_reliability} reliability`],
+      ["Typical asking rent", fmt(t.asking_rent, "usd"), t.asking_rent_yoy != null ? `${fmt(t.asking_rent_yoy, "chg")} over 12 months` : "Zillow series too short"],
+      ["Rent-burdened renters", fmt(t.rent_burden, "pct1"), `${fmt(t.severe_burden, "pct1")} severely (50%+)`],
+      ["Adults 18–34 with parents", fmt(t.ya_at_home_share, "pct1"), `~${fmt(t.ya_at_home, "int")} people`],
+      ["Renter households", fmt(t.renter_hh, "int"), `${t.renter_hh_change > 0 ? "+" : ""}${fmt(t.renter_hh_change, "int")} since ${acsPeriod(T.acs_base_year)} (${fmt(t.renter_hh_growth, "chg")})`],
+    ];
+
+    const nearRows = split ? [
+      ["Share of town's renters", fmt(split.near_share_of_renters, "pct1"), "—"],
+      ["Share of town's land", fmt(split.near_share_of_land, "pct1"), "—"],
+      ["Renter share of households", fmt(split.near.renter_share, "pct1"), fmt(split.rest.renter_share, "pct1")],
+      ["Rental vacancy", fmt(split.near.rental_vacancy, "pct1"), fmt(split.rest.rental_vacancy, "pct1")],
+      ["Commute by transit", fmt(split.near.transit_share, "pct1"), fmt(split.rest.transit_share, "pct1")],
+      ["Rent-burdened (30%+)", fmt(split.near.rent_burden, "pct1"), fmt(split.rest.rent_burden, "pct1")],
+      ["Adults 18–34 with parents", fmt(split.near.ya_at_home_share, "pct1"), fmt(split.rest.ya_at_home_share, "pct1")],
+    ] : null;
+
+    document.getElementById("sheet").innerHTML = `
+      <header>
+        <div><div class="eyebrow">Middlesex County rental demand · fact sheet</div><h1>${t.name}</h1></div>
+        <div class="small" style="text-align:right">Data: ACS ${acsPeriod(T.acs_year)}<br>Zillow ${T.zori_month}<br>Built ${T.built}</div>
+      </header>
+      <p class="lede">${lede}</p>
+      ${t.student_market ? `<div class="warn">Rutgers student housing shapes this market; vacancy and rents move with the academic calendar.</div>` : ""}
+      <div class="tiles">${tiles.map(([k, n, c]) => `<div class="tile"><div class="k">${k}</div><div class="n">${n}</div><div class="c">${c}</div></div>`).join("")}</div>
+      <div class="two">
+        <section><h2>Where the rail stations are</h2>${townSvg()}
+          <p class="small">Dashed areas: half-mile walk to NJ Transit rail along streets and paths.</p></section>
+        <section><h2>Rental vacancy over time</h2><div id="trendVac"></div>
+          <h2>Asking rent (Zillow)</h2><div id="trendRent"></div></section>
+      </div>
+      ${nearRows ? `<h2>Near rail vs. rest of ${short(t.name)}</h2>
+        <table class="cmp"><thead><tr><th></th><th>Within ½-mile walk</th><th>Rest of town</th></tr></thead>
+        <tbody>${nearRows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
+        <p class="small">Modeled from Census block-group estimates allocated to 2020 blocks; young-adult figures are tract-based.</p>` : ""}
+      ${zoningSection()}
+      <h2>Index components</h2>
+      <table class="cmp"><tbody>${D.config.components.map((c) => `<tr><td>${c.label} <span class="small">(weight ${Math.round(c.weight * 100)}%)</span></td><td>${fmt(t[c.key], c.key.includes("gap") ? "pts" : c.key.includes("growth") || c.key.includes("yoy") ? "chg" : "pct1")}</td></tr>`).join("")}</tbody></table>
+      <footer class="src">Sources: U.S. Census Bureau American Community Survey 5-year estimates (${acsPeriod(T.acs_year)}; change vs. ${acsPeriod(T.acs_base_year)});
+        Zillow Observed Rent Index (${T.zori_month}); 2020 Census block counts; OpenStreetMap street network; NJ Transit station locations via OpenStreetMap.
+        Balanced vacancy benchmark per Rosen &amp; Smith (1983) and Gabriel &amp; Nothaft (2001). Full methodology: methodology.html</footer>`;
+
+    const vac = t.trend.rental_vacancy;
+    lineChart(document.getElementById("trendVac"), { labels: T.acs_years.map(acsPeriod), values: vac, kind: "pct1", ref: T.natural_vacancy, refLabel: "balanced (5%)" });
+    const z = T.zori_series[t.name];
+    if (z) {
+      const [y0, m0] = z.start.split("-").map(Number);
+      const labels = z.series.map((_, i) => { const d = new Date(y0, m0 - 1 + i); return `${d.toLocaleString("en", { month: "short" })} ${String(d.getFullYear()).slice(2)}`; });
+      lineChart(document.getElementById("trendRent"), { labels, values: z.series, kind: "usd" });
+    } else document.getElementById("trendRent").innerHTML = `<p class="small">Zillow does not publish an asking-rent series for this town.</p>`;
+
+    function zoningSection() {
+      const z = D.zoningMeta?.towns?.[t.name];
+      if (!z) return "";
+      const cats = [["multi", "Apartments / townhouses", "#eb6834"], ["mixed", "Commercial zone allowing housing", "#e87ba4"],
+        ["two", "One- and two-family", "#3987e5"], ["single", "Single-family only", "#9ec5f4"],
+        ["unspecified", "Residential, type not stated", "#c3c2b7"], ["none", "No housing (commercial / industrial)", "#e9e8e2"], ["public", "Public / open space", "#1baf7a"]]
+        .filter(([k]) => (z.housing[k] || 0) >= 0.5);
+      const near = D.areas.features.filter((f) => f.properties.town === t.name).map((f) => f.properties.station)
+        .map((st) => [st, D.zoningMeta.stations[st]]).filter(([, v]) => v);
+      return `<h2>Zoning: what housing is allowed (share of land)</h2>
+        <div class="zbar">${cats.map(([k, l, c]) => `<i style="width:${z.housing[k]}%;background:${c}"></i>`).join("")}</div>
+        <table class="cmp"><thead><tr><th></th><th>Whole town</th>${near.map(([st]) => `<th>${st} walkshed</th>`).join("")}</tr></thead><tbody>
+        ${cats.map(([k, l, c]) => `<tr><td><span class="sw" style="background:${c}"></span>${l}</td><td>${fmt(z.housing[k], "pct1")}</td>${near.map(([, v]) => `<td>${fmt(v.housing[k] || 0, "pct1")}</td>`).join("")}</tr>`).join("")}
+        <tr><td>In redevelopment / rehabilitation areas</td><td>${fmt(z.redevelopment, "pct1")}</td>${near.map(([, v]) => `<td>${fmt(v.redevelopment, "pct1")}</td>`).join("")}</tr>
+        </tbody></table>
+        <p class="small">Middlesex County zoning layer, updated for this town ${z.county_layer_updated || "—"}. ${z.pdf ? `Official map: ${z.pdf}` : ""}</p>`;
+    }
+
+    function townSvg() {
+      const feat = D.townGeom.features.find((f) => f.properties.geoid === geoid);
+      const ring = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
+      const pts = ring(feat.geometry).flat(2);
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      pts.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+      const k = Math.cos((((y0 + y1) / 2) * Math.PI) / 180);
+      const padX = (x1 - x0) * 0.08, padY = (y1 - y0) * 0.08;
+      x0 -= padX; x1 += padX; y0 -= padY; y1 += padY;
+      const W = 360, H = Math.min(320, Math.max(180, (W * (y1 - y0)) / ((x1 - x0) * k)));
+      const s = Math.min(W / ((x1 - x0) * k), H / (y1 - y0));
+      const ox = (W - (x1 - x0) * k * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+      const P = ([x, y]) => `${(ox + (x - x0) * k * s).toFixed(1)},${(oy + (y1 - y) * s).toFixed(1)}`;
+      const path = (g) => ring(g).map((poly) => poly.map((r) => "M" + r.map(P).join("L") + "Z").join("")).join("");
+      const others = D.townGeom.features.filter((f) => f.properties.geoid !== geoid).map((f) => `<path class="other" d="${path(f.geometry)}"/>`).join("");
+      const areas = D.areas.features.map((f) => `<path class="area" d="${path(f.geometry)}"/>`).join("");
+      const stns = D.stations.features.filter((f) => { const [x, y] = f.geometry.coordinates; return x > x0 && x < x1 && y > y0 && y < y1; })
+        .map((f) => { const [px, py] = P(f.geometry.coordinates).split(",").map(Number); return `<circle class="stn" cx="${px}" cy="${py}" r="5"/><text x="${px + 8}" y="${py + 4}">${f.properties.name}</text>`; }).join("");
+      return `<svg class="mapsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${t.name} with rail station walk areas">
+        <defs><clipPath id="clip"><rect width="${W}" height="${H}"/></clipPath></defs>
+        <g clip-path="url(#clip)">${others}<path class="town" d="${path(feat.geometry)}"/>${areas}${stns}</g></svg>`;
+    }
+  </script>
+</body>
+</html>

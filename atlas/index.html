@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Middlesex County Atlas</title>
+  <meta name="description" content="Zoning, roads, parks, property, food access, freight, utilities and jobs across Middlesex County, NJ, in one map.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Middlesex County Atlas</strong>
+      <span class="sub">Zoning, infrastructure, land and economy in one map</span>
+    </div>
+    <nav class="nav">
+      <a href="../#projects">Sam Sobolov</a>
+      <a href="index.html" aria-current="page">Map</a>
+      <a href="methodology.html">Methodology</a>
+      <button id="csvBtn" class="linkbtn" type="button">Download CSV</button>
+    </nav>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Map controls">
+    <div class="typebar" id="typeBar" role="group" aria-label="Show on map"></div>
+    <label class="ctl">
+      <span class="ctl-label" id="labelA">Shade areas by</span>
+      <select id="layerA" aria-labelledby="labelA"></select>
+    </label>
+    <label class="ctl" id="ctlTown">
+      <span class="ctl-label" id="labelTown">Town</span>
+      <select id="townSel" aria-labelledby="labelTown"></select>
+    </label>
+    <label class="ctl" id="ctlB" hidden>
+      <span class="ctl-label" id="labelB">Compare with</span>
+      <select id="layerB" aria-labelledby="labelB"></select>
+    </label>
+    <div class="ctl">
+      <span class="ctl-label">Geography</span>
+      <div class="seg" role="radiogroup" aria-label="Geography">
+        <button type="button" role="radio" data-geo="town" aria-checked="true">Towns</button>
+        <button type="button" role="radio" data-geo="tract" aria-checked="false">Census tracts</button>
+      </div>
+    </div>
+    <div class="ctl ctl-year" id="yearCtl">
+      <span class="ctl-label">ACS period <output id="yearOut"></output></span>
+      <input type="range" id="year" min="0" max="0" step="1" aria-label="ACS 5-year period">
+    </div>
+    <div class="ctl toggles">
+      <label class="check"><input type="checkbox" id="showStations"> Station areas</label>
+      <label class="check" hidden><input type="checkbox" id="showListings"> Listings</label>
+      <button type="button" id="compareBtn" class="btn" aria-pressed="false">Compare</button>
+      <button type="button" id="guideBtn" class="btn" aria-pressed="false" aria-controls="guide">Guide</button>
+    </div>
+  </div>
+
+  <main class="layout" id="layout">
+    <aside class="guide" id="guide" aria-label="Guide to this overlay" hidden></aside>
+    <section class="maps" id="maps">
+      <div class="mapwrap" id="wrapA">
+        <div class="map" id="mapA"></div>
+        <div class="legend" id="legendA"></div>
+      </div>
+      <div class="mapwrap" id="wrapB" hidden>
+        <div class="map" id="mapB"></div>
+        <div class="legend" id="legendB"></div>
+      </div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </main>
+
+  <script>/* Dev-only: ?testraf renders the map when the preview pane is hidden (it pauses animation frames). */ if (/[?&]testraf\b/.test(location.search)) window.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 16);</script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

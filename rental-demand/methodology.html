@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology</title>
+  <meta name="description" content="How the Middlesex rental demand measures and Demand Pressure Index are calculated.">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    body { display: block; height: auto; }
+    .doc { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; font-size: 15px; line-height: 1.6; }
+    .doc h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .doc h2 { font-size: 19px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+    .doc h3 { font-size: 15px; margin: 22px 0 4px; }
+    .doc p, .doc li { color: var(--text-2); }
+    .doc strong { color: var(--text); }
+    .doc code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .formula { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--text); margin: 8px 0; }
+    .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); margin-left: 6px; vertical-align: middle; }
+    .doc table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+    .doc th, .doc td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+    .doc th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .doc td:last-child { color: var(--text-2); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>Middlesex Rental Demand</strong><span class="sub">Demand pressure by town and near transit</span></div>
+    <nav class="nav"><a href="../#projects">Sam Sobolov</a>
+      <a href="index.html">Map</a><a href="methodology.html" aria-current="page">Methodology</a></nav>
+  </header>
+  <main class="doc">
+    <h1>Methodology</h1>
+    <p>Rental demand cannot be counted directly. Economists infer it from how prices and vacancies respond to the supply of homes.
+      This site combines <strong>live market signals</strong> (tightness and asking rents), <strong>structural context</strong> (who rents, what they pay, how the renter base is growing)
+      and <strong>latent demand</strong> (young adults who would likely form their own households if they could afford to) for Middlesex County's 25 municipalities and its rail station areas.</p>
+
+    <h2>Live market signals</h2>
+    <h3>Rental vacancy rate and vacancy gap <span class="tag">ACS</span></h3>
+    <div class="formula">Rental vacancy = vacant, for rent ÷ (renter-occupied + vacant, for rent + rented, not yet occupied)<br>
+      Vacancy gap = 5.0% − rental vacancy</div>
+    <p>Rents tend to rise when vacancy sits below a market's <em>natural</em> (balanced) rate and fall when it sits above.
+      Published estimates of the natural rate cluster between about 4% and 6% depending on mobility and how varied the housing stock is
+      (Rosen &amp; Smith 1983; Gabriel &amp; Nothaft 2001). We publish 5% as the benchmark. A positive gap means the market is tighter than balanced.</p>
+    <p><strong>Reliability.</strong> Vacant-for-rent counts come from a sample survey. We compute a coefficient of variation from the Census margin of error and flag towns and tracts as good (CV ≤ 20%), fair (≤ 40%) or low. Low-reliability areas are hatched on the map.</p>
+
+    <h3>Asking rent and 12-month growth <span class="tag">Zillow</span></h3>
+    <p>The Zillow Observed Rent Index (ZORI) is a smoothed, repeat-listing measure of typical asking rent for homes listed for rent. It reflects what a household moving <em>today</em> faces, unlike the Census median, which averages all sitting tenants.
+      Zillow labels areas by postal city; several postal names roll up to one municipality (for example Iselin, Colonia, Fords and Avenel into Woodbridge). Where a town has several series, we use the one with the longest history. Zillow does not publish series for every town.</p>
+
+    <h3>Live listings: days listed, advertised vacancy, asking rent <span class="tag">RentCast</span></h3>
+    <p>A licensed feed of long-term rental listings (RentCast API). We keep one full snapshot of active listings and add weekly updates: listings posted in the last 7 days, plus recently removed listings.
+      Listings RentCast hasn't seen in 14 days are treated as stale and excluded. Each listing is matched to its municipality and, if inside one, a station walkshed. Only market fields (rent, bedrooms, property type, days listed, location) are kept; no landlord or agent contact details.</p>
+    <div class="formula">Advertised vacancy = live listings ÷ rental homes (ACS renter-occupied + vacant for rent + rented, not occupied)</div>
+    <p><strong>Days listed</strong> is the median age of currently advertised rentals; short means units rent quickly. Once weekly removals accumulate, we also report days on market for units that left the market in the last 60 days, which is closer to time-to-lease.
+      Caveats: listing sites under-represent small landlords who rent by word of mouth; a single new building leasing up can push a small town's or station area's figures up; towns with fewer than 15 listings are flagged.</p>
+
+    <h2>Structural context</h2>
+    <h3>Renter household growth (net absorption proxy) <span class="tag">ACS</span></h3>
+    <p>Change in renter-occupied homes between the non-overlapping 2015–19 and 2020–24 five-year samples. Comparing with new deliveries (certificates of occupancy) will turn this into true net absorption vs. supply once permit data is added.</p>
+    <h3>Median gross rent and 5-year growth <span class="tag">ACS</span></h3>
+    <p>What current renters pay including utilities. Not inflation-adjusted.</p>
+    <h3>Rent burden <span class="tag">ACS</span></h3>
+    <div class="formula">Burdened = renter households paying 30%+ of income on gross rent ÷ renter households with rent burden computed</div>
+    <p>Also shown at 50%+ (severely burdened). High burden signals demand that the current supply isn't meeting at prices people can pay.</p>
+    <h3>Commute by public transit <span class="tag">ACS</span></h3>
+    <p>Share of workers 16+ whose usual commute is by bus, train, subway or ferry.</p>
+    <h3>Units needed for a balanced market <span class="tag">Coming next</span></h3>
+    <p>Following HUD's Comprehensive Housing Market Analysis method: projected renter household growth + units lost to demolition and conversion − excess vacancy − units under construction. Needs NJ DCA permit and certificate-of-occupancy data and state population projections.</p>
+
+    <h2>Latent demand</h2>
+    <h3>Adults 18–34 living with parents <span class="tag">ACS</span></h3>
+    <div class="formula">Share = adults 18–34 who are the child of the householder ÷ all adults 18–34 (table B09021)</div>
+    <p>Young adults living in a parent's home form pent-up demand: research from the Terner Center, Freddie Mac and NAHB links falling household formation among young adults to high housing costs.
+      This Census measure includes college students living at home. Your municipal data on post-college adults living with parents will appear as its own layer, kept separate from this Census measure.</p>
+
+    <h2 id="zoning">Zoning</h2>
+    <p>Zoning districts come from the <strong>Middlesex County Office of Planning's Base Zoning layer</strong>, which redraws all 25 municipal zoning maps in one standard format.
+      It is not the legal zoning map: each town's adopted map and ordinance govern, and the county layer can lag behind recent amendments (the last update date for each town is shown in its panel, alongside a link to the official map).
+      When the county server is unavailable, we use an identical copy of the layer that Rutgers hosts on ArcGIS Online.</p>
+    <p><strong>Housing allowed</strong> is read from each district's standardized name:</p>
+    <ul>
+      <li><strong>Apartments / townhouses:</strong> names mentioning apartments, multi-family, garden apartments, townhouses, attached, mid- or high-rise, planned residential or unit development, affordable/inclusionary/Mt. Laurel, senior or age-restricted housing, or mobile homes.</li>
+      <li><strong>One- and two-family:</strong> two-family, duplex, or one-and-two-family names.</li>
+      <li><strong>Single-family only:</strong> single-family, one-family, low-density, rural, cluster or preservation names.</li>
+      <li><strong>Commercial zone allowing housing:</strong> commercial districts whose names include residential, apartments, mixed use, village, town center, downtown or main street.</li>
+      <li><strong>Residential, type not stated:</strong> districts named only "Residential" or by lot size. These are not guessed; the ordinance decides. This category is large in Metuchen, Edison, Piscataway, South Plainfield, Old Bridge and Monroe.</li>
+    </ul>
+    <p><strong>Redevelopment and rehabilitation areas</strong> are designated under the NJ Local Redevelopment and Housing Law. A redevelopment plan can replace the base zoning, so these areas are where towns most often permit new multifamily housing.</p>
+    <p>Station-area zoning shares are the percentage of each half-mile walkshed's land in each category.</p>
+
+    <h2>Near-transit analysis</h2>
+    <p><strong>Walksheds.</strong> For each NJ Transit rail station within or bordering the county, we trace every street and path segment reachable within a half-mile (805 m) walk using the OpenStreetMap network. Limited-access highways and paths closed to pedestrians are excluded. Each reachable segment is buffered by 60 m to capture homes fronting it. This is usually 50–75% of a straight-line half-mile circle, because barriers like rail lines and highways cut walking access.</p>
+    <p><strong>Allocation.</strong> Census block groups are the smallest areas with reliable housing estimates. We split each block group's counts among its 2020 Census blocks in proportion to each block's housing units (household measures) or population (people measures), then sum blocks whose interior point falls inside the walkshed. Young-adult living arrangements are only published down to tracts, so those figures are allocated from tracts. <strong>All station-area figures are modeled estimates.</strong></p>
+    <p><strong>Stations included:</strong> New Brunswick, Jersey Avenue, Edison, Metuchen, Metropark (Northeast Corridor); Avenel, Woodbridge, Perth Amboy, South Amboy (North Jersey Coast); Dunellen (Raritan Valley). Bus corridors are not yet included.</p>
+
+    <h2>Demand Pressure Index</h2>
+    <p>Each component is standardized (converted to a z-score) across the 25 municipalities, multiplied by its weight and summed. A town missing a component (for example no Zillow series) has its remaining weights re-scaled to total 100%.
+      To keep a handful of survey responses in a small borough from dominating, each z-score is shrunk toward the county average by <code>renters ÷ (renters + 1,000)</code>. The result is reported as the town's index confidence.</p>
+    <div class="formula">Index = 50 + 15 × Σ (weight × shrunk z-score) ÷ Σ weights, bounded 0–100. 50 = county-typical.</div>
+    <table id="weights"><thead><tr><th>Component</th><th>Weight</th><th>Direction</th></tr></thead><tbody></tbody></table>
+    <p>The map's <strong>Explore</strong> sliders recompute the index with other weights. Custom results are labeled and never replace the official index.</p>
+
+    <h2>Caveats</h2>
+    <ul>
+      <li><strong>Rutgers.</strong> New Brunswick and Piscataway rental markets follow the academic calendar. Very high renter shares and low "living with parents" rates there reflect students.</li>
+      <li><strong>ACS timing.</strong> Five-year estimates pool 60 months of survey responses; they describe the period, not a single moment. Year-to-year changes in overlapping periods are smoothed, which is why growth figures compare non-overlapping periods.</li>
+      <li><strong>Small towns.</strong> Cranbury, Helmetta, Jamesburg, Milltown and Spotswood have few renter households; treat their rates as rough signals.</li>
+      <li><strong>Total rental stock</strong> is currently the Census estimate. It will be cross-checked against the NJ DCA registry of multiple dwellings (3+ units) and assessor records.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>U.S. Census Bureau, American Community Survey 5-year estimates, 2011–15 through 2020–24 (tables B01003, B25003, B25004, B25064, B25070, B08301, B09021), via the Census API.</li>
+      <li>U.S. Census Bureau, TIGERweb boundaries (municipalities, tracts) and 2020 Census block population and housing-unit counts.</li>
+      <li>Zillow Observed Rent Index, all homes, smoothed, city level (Zillow Research).</li>
+      <li>RentCast long-term rental listings API (licensed), snapshot and weekly updates.</li>
+      <li>Middlesex County Office of Planning, Base Zoning GIS layer (via Rutgers-hosted ArcGIS Online copy); official municipal zoning maps as linked per town.</li>
+      <li>OpenStreetMap contributors: street and path network, NJ Transit station locations (ODbL).</li>
+      <li>Rosen, K. &amp; Smith, L. (1983). The price-adjustment process for rental housing and the natural vacancy rate. <em>American Economic Review</em> 73(4).</li>
+      <li>Gabriel, S. &amp; Nothaft, F. (2001). Rental housing markets, the incidence and duration of vacancy, and the natural vacancy rate. <em>Journal of Urban Economics</em> 49(1).</li>
+      <li>U.S. HUD, Office of Policy Development and Research. Comprehensive Housing Market Analysis methodology.</li>
+      <li>Terner Center for Housing Innovation (UC Berkeley); Freddie Mac (2018) on household formation among young adults.</li>
+    </ul>
+    <p class="small" id="built"></p>
+  </main>
+  <script type="module">
+    const [cfg, towns] = await Promise.all([fetch("data/index_config.json").then((r) => r.json()), fetch("data/towns.json").then((r) => r.json())]);
+    const dir = { vacancy_gap: "Tighter = more pressure", rent_burden: "More burden = more pressure", ya_at_home_share: "More at home = more latent demand" };
+    document.querySelector("#weights tbody").innerHTML = cfg.components.map((c) =>
+      `<tr><td>${c.label}</td><td>${Math.round(c.weight * 100)}%</td><td>${dir[c.key] || "Faster growth = more pressure"}</td></tr>`).join("");
+    document.getElementById("built").textContent = `Data built ${towns.built} · ACS ${towns.acs_year - 4}–${towns.acs_year} · Zillow ${towns.zori_month} · index v${cfg.version}`;
+  </script>
+</body>
+</html>

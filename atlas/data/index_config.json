@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "description": "Composite Demand Pressure Index. Each component is converted to a z-score across Middlesex County's 25 municipalities, multiplied by its weight, and summed. Weights re-normalize over the components a town has data for. Each z-score is shrunk toward the county mean by renters / (renters + 1,000) so small samples cannot dominate. Index = 50 + 15 x weighted z, clipped to 0-100 (50 = county-typical).",
+  "shrink_k_renters": 1000,
+  "components": [
+    {"key": "vacancy_gap", "label": "Vacancy gap (tightness)", "weight": 0.25, "group": "live"},
+    {"key": "asking_rent_yoy", "label": "Asking-rent growth, 12 mo (Zillow)", "weight": 0.10, "group": "live"},
+    {"key": "median_rent_growth", "label": "Median rent growth, 5 yr (ACS)", "weight": 0.15, "group": "structural"},
+    {"key": "renter_hh_growth", "label": "Renter household growth, 5 yr", "weight": 0.15, "group": "structural"},
+    {"key": "ya_at_home_share", "label": "Young adults living with parents", "weight": 0.20, "group": "latent"},
+    {"key": "rent_burden", "label": "Renters cost-burdened (30%+)", "weight": 0.15, "group": "structural"}
+  ]
+}
